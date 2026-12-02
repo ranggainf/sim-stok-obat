@@ -1,0 +1,7 @@
+<div class="space-y-5">
+    <div><label class="mb-1.5 block text-sm font-semibold text-slate-700">Nama</label><input type="text" name="name" value="{{ old('name', $petugas->name ?? '') }}" required class="w-full rounded-lg border-slate-300 focus:border-teal-600 focus:ring-teal-600"></div>
+    <div><label class="mb-1.5 block text-sm font-semibold text-slate-700">Email</label><input type="email" name="email" value="{{ old('email', $petugas->email ?? '') }}" required class="w-full rounded-lg border-slate-300 focus:border-teal-600 focus:ring-teal-600"></div>
+    <div><label class="mb-1.5 block text-sm font-semibold text-slate-700">Password {{ isset($petugas) ? '(kosongkan jika tidak diubah)' : '' }}</label><input type="password" name="password" @unless(isset($petugas)) required @endunless minlength="8" class="w-full rounded-lg border-slate-300 focus:border-teal-600 focus:ring-teal-600"></div>
+    <div><label class="mb-1.5 block text-sm font-semibold text-slate-700">Konfirmasi Password</label><input type="password" name="password_confirmation" @unless(isset($petugas)) required @endunless minlength="8" class="w-full rounded-lg border-slate-300 focus:border-teal-600 focus:ring-teal-600"></div>
+</div>
+<div class="mt-6 flex justify-end gap-3 border-t border-slate-100 pt-5"><a href="{{ route('petugas.index') }}" class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700">Batal</a><button type="submit" class="rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white">{{ $buttonText }}</button></div>
